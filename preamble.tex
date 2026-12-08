@@ -1,0 +1,101 @@
+%% font
+% consider trying:
+% Tiempos Text and Fira Sans (available on CTAN as fira); see ltxguide docs
+% \usepackage{newtxtext} \usepackage[amsthm]{newtxmath} \renewcommand{\rmdefault}{ptm}
+\usepackage[scaled=0.90]{helvet}
+\usepackage[scaled=0.865]{beramono}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage[amsthm]{newpxmath}
+\usepackage[scaled=0.85]{GoMono}
+\usepackage[final]{microtype}
+
+%% KOMA formatting
+%\setkomafont{subtitle}{\Large}
+\renewcommand*{\sectionformat}{Lecture \thesection:\enskip}
+%\newcommand{\lecture}[2]{% % for centered date on \lecture
+%  \section[#2]{%
+%    #2\nolinebreak\hspace{1em plus 1fill}%
+%    \raisebox{0.5\dimexpr\fontcharht\font`H - \height\relax}{%
+%      \normalfont\itshape\normalsize#1%
+%    }%3
+%  }%
+%}
+\newcommand{\lecture}[2]{%
+ \section[#2]{#2\nolinebreak\hspace{1em plus 1fill}{\normalfont\itshape\normalsize#1}}%
+}
+
+%% utilities
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolor}{rgb}{0.95,0.95,0.92}
+
+% better underline from https://alexwlchan.net/2017/latex-underlines/
+\usepackage{contour}
+\usepackage{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\ul}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+
+%% figures, tables, images
+\usepackage{tabularx,booktabs,makecell,float}
+\usepackage{multicol,multirow}
+\usepackage{enumitem}
+\setlist{nosep} % globally
+
+%% math
+\usepackage{amsmath, amsfonts, mathtools, amsthm}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\qedsymbol}{$\blacksquare$} % filled in black square as QED
+\usepackage{nicefrac}
+\let\implies\Rightarrow
+\let\iff\Leftrightarrow
+
+%% code blocks
+\usepackage{listings}
+\lstset{
+    backgroundcolor=\color{backcolor},   % Background color for code blocks
+    commentstyle=\color{codegreen},       % Style for code comments
+    keywordstyle=\color{magenta},         % Style for language keywords
+    numberstyle=\ttfamily\color{codegray},    % Style for line numbers
+    stringstyle=\color{codepurple},       % Style for strings
+    basicstyle=\ttfamily,    % Use monospaced font type and size
+    breakatwhitespace=false,              % Wrap lines anywhere, not just at whitespace
+    breaklines=true,                      % Wrap long lines automatically
+    captionpos=b,                         % Position captions at the bottom ("b")
+    keepspaces=true,                      % Keep spaces (useful for alignment/indentation)
+    numbers=left,                         % Place line numbers on the left
+    numbersep=5pt,                        % Distance between line numbers and code
+    showspaces=false,                     % Don't explicitly label blank spaces [0.15]
+    showstringspaces=false,               % Don't explicitly label spaces inside strings [0.15]
+    showtabs=false,                       % Don't explicitly label tabs [0.15]
+    tabsize=2,                             % Set default tab width to 2 spaces [0.15]
+    language=Python
+}
+\lstMakeShortInline[columns=fixed]|
+
+%% scientific units
+\usepackage{siunitx}
+\sisetup{
+  per-mode = symbol,
+  range-phrase = --,
+  range-units = single,
+  product-units = single,
+  locale = US,
+  group-digits = false
+}
+\DeclareSIUnit{\Molar}{M}
+\DeclareSIUnit{\px}{px}
+\DeclareSIUnit{\atoms}{atoms}
+\DeclareSIUnit{\atom}{atom}
+\DeclareSIUnit{\psi}{\text{psi}}
+\DeclareSIUnit{\atmosphere}{atmosphere}
+\DeclareSIUnit{\atm}{atm}
+\DeclareSIUnit\ppm{ppm}

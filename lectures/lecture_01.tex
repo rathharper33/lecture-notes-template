@@ -1,0 +1,28 @@
+\lecture{December 7, 2026}{Introduction}
+
+Notes notes notes notes. Notes notes. Inline math looks like $f(x)=3x^2+2x+1$ or $A \cup B \cap C$.
+
+Normal text, \textbf{bold text}, \textit{italic text}, \emph{emphasized text},
+\textsl{slanted text}, \textsc{Small Caps}, \textsf{sans-serif}, and \texttt{typewriter}
+
+0123456789 --- -- - `' `` '' ! ? : ; ( ) [ ]
+
+\begin{theorem}[Binomial Theorem]
+For all integers $n \geq 1$:
+\[
+(a+b)^n = \sum_{k=0}^n \left[{n \choose k} a^k b^{n-k}\right]
+\]
+\end{theorem}
+
+The block of code below demonstrates a better system for \ul{underlining things} that takes descenders into account.
+
+\begin{lstlisting}[language={[LaTeX]TeX}, caption={credits to Alex Chan}]
+\usepackage{contour}
+\usepackage{ulem}
+\renewcommand{\ULdepth}{1.8pt}
+\contourlength{0.8pt}
+\newcommand{\ul}[1]{%
+  \uline{\phantom{#1}}%
+  \llap{\contour{white}{#1}}%
+}
+\end{lstlisting}

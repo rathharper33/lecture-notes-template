@@ -1,5 +1,7 @@
 ## LaTeX lecture notes template
 
+This repository serves as a base for all of my lecture notes and is cloned one time for each course.
+
 ```
 ├── lectures
 │   └── lecture_01.tex
